@@ -1,1 +1,1 @@
-float read_distance_cm(int pulse);
+float read_distance_cm(int64_t pulse);
