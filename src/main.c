@@ -57,16 +57,16 @@ int64_t pulseDistance(void) {
     esp_rom_delay_us(10);
 
     int64_t start_wait = esp_timer_get_time();
-    while(gpio_get_level(ECHO) == 0 && (start_wait - esp_timer_get_time()) < 30000) {}
-    if((esp_timer_get_time() - start_wait)  >= 30000) {
+    while(gpio_get_level(ECHO) == 0 && (esp_timer_get_time() - start_wait) < 30000) {}
+    if(gpio_get_level(ECHO) == 0) {
         return -1;
     }
     int64_t high = esp_timer_get_time();
 
     start_wait = esp_timer_get_time();
 
-    while(gpio_get_level(ECHO) == 1 && (start_wait - esp_timer_get_time()) < 30000) {}
-    if((esp_timer_get_time() - start_wait) >= 30000) {
+    while(gpio_get_level(ECHO) == 1 && (esp_timer_get_time() - start_wait) < 30000) {}
+    if(gpio_get_level(ECHO) == 1) {
         return -1;
     }
     int64_t low = esp_timer_get_time();
