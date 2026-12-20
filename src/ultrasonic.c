@@ -1,4 +1,3 @@
-#include <stdint.h>
 #include "ultrasonic.h"
 
 float read_distance_cm(int64_t pulse) {
