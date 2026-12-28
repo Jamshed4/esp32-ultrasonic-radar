@@ -4,8 +4,8 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 
-#define ECHO 23
-#define TRIG 22
+#define TRIG 23
+#define ECHO 22
 
 float read_distance_cm(int64_t pulse) {
     return ((pulse *  0.0343) / 2);

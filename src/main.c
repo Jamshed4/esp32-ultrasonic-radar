@@ -6,8 +6,8 @@
 #include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
 
-#define ECHO 23
-#define TRIG 22
+#define ECHO 22
+#define TRIG 23
 
 void app_main(void) {
     gpio_config_t i_conf = {
