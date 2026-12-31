@@ -11,7 +11,17 @@ float read_distance_cm(int64_t pulse) {
     return ((pulse *  0.0343) / 2);
 }
 
-int64_t pulseDistance(void) {
+void print_distance(int64_t pulse) {
+    if (pulse == -1) {
+        printf("Distance is out of range\n");
+    } else {
+        float distance = read_distance_cm(pulse);
+        printf("The distance is: %.2fcm\n", distance);
+    }
+    
+}
+
+int64_t pulse_distance(void) {
 
     gpio_set_level(TRIG, 1);
     esp_rom_delay_us(10);

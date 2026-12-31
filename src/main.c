@@ -1,10 +1,12 @@
 #include <stdio.h>
 #include <stdint.h>
 
-#include "ultrasonic.h"
 #include "driver/gpio.h"
 #include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
+
+#include "ultrasonic.h"
+#include "servo.h"
 
 #define ECHO 22
 #define TRIG 23
@@ -26,21 +28,18 @@ void app_main(void) {
         .intr_type = GPIO_INTR_DISABLE
     };
 
-    gpio_config(&i_conf);
-    gpio_config(&o_conf);
+    ESP_ERROR_CHECK(gpio_config(&i_conf));
+    ESP_ERROR_CHECK(gpio_config(&o_conf));
+
+    servo_init();
 
     gpio_set_level(TRIG, 0);
     esp_rom_delay_us(10);
 
     while(1) {
 
-        int64_t pulse = pulseDistance();
-        if (pulse == -1) {
-            printf("Distance is out of range\n");
-        } else {
-            float distance = read_distance_cm(pulse);
-            printf("The distance is: %.2fcm\n", distance);
-        }
+        int64_t pulse = pulse_distance();
+        print_distance(pulse);
         vTaskDelay(pdMS_TO_TICKS(60));
     }
 }
