@@ -2,8 +2,8 @@
 
 ledc_timer_t my_timer = LEDC_TIMER_0;
 
-#define SERVO_GPIO 19 
-#define SERVO_MODE LEDC_HIGH_SPEED_MODE 
+#define SERVO_GPIO GPIO_NUM_19 
+#define SERVO_SPEED_MODE LEDC_HIGH_SPEED_MODE 
 #define SERVO_CHANNEL LEDC_CHANNEL_0
 
 #define MAX_ANGLE 180
@@ -13,7 +13,7 @@ ledc_timer_t my_timer = LEDC_TIMER_0;
 
 void servo_init(void) {
     ledc_timer_config_t ledc_timer = {
-        .speed_mode = SERVO_MODE,
+        .speed_mode = SERVO_SPEED_MODE,
         .duty_resolution = LEDC_TIMER_13_BIT,
         .timer_num = my_timer,
         .freq_hz = 50,
@@ -24,7 +24,7 @@ void servo_init(void) {
 
     ledc_channel_config_t ledc_channel = {
         .gpio_num = SERVO_GPIO,
-        .speed_mode = SERVO_MODE,
+        .speed_mode = SERVO_SPEED_MODE,
         .channel = SERVO_CHANNEL,
         .timer_sel = LEDC_TIMER_0,
         .duty = 0,
@@ -44,7 +44,8 @@ float servo_get_angle(void) {
 }
 
 void servo_set_pulse_us(uint32_t pulse_us) {
-
+    ESP_ERROR_CHECK(ledc_set_duty(SERVO_SPEED_MODE, SERVO_CHANNEL, pulse_to_duty(pulse_us)));
+    ESP_ERROR_CHECK(ledc_update_duty(SERVO_SPEED_MODE, SERVO_CHANNEL));
 
 }
 
@@ -55,6 +56,6 @@ uint32_t pulse_to_duty(uint32_t pulse_us) {
 
     // max duty ticks for 13 bit ledc value (2^13 - 1 = 8191)
     uint64_t dutyResolution = (1U << 13) - 1;
-    uint32_t duty = (((uint64_t)pulse_us * dutyResolution) / 20000);
+    uint32_t duty = (((uint64_t)pulse_us * dutyResolution) / MAX_PULSE_US);
     return duty; 
 }
