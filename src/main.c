@@ -1,15 +1,19 @@
+// C Libraries
 #include <stdio.h>
 #include <stdint.h>
 
+//ESP-IDF Libraries
 #include "driver/gpio.h"
 #include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
 
+//Header Files
 #include "ultrasonic.h"
 #include "servo.h"
 
-#define ECHO 22
-#define TRIG 23
+// defines names for pins I am using so we dont have to manually type out numbers
+#define ECHO GPIO_NUM_22
+#define TRIG GPIO_NUM_23
 
 void app_main(void) {
     gpio_config_t i_conf = {
@@ -37,8 +41,7 @@ void app_main(void) {
     esp_rom_delay_us(10);
 
     while(1) {
-
-        int64_t pulse = pulse_distance();
+        int64_t pulse = pulse_distance(TRIG,ECHO);
         print_distance(pulse);
         vTaskDelay(pdMS_TO_TICKS(60));
     }

@@ -1,11 +1,6 @@
 #include "ultrasonic.h"
-#include "driver/gpio.h"
-#include "esp_rom_sys.h"
-#include "esp_timer.h"
-#include "freertos/FreeRTOS.h"
 
-#define TRIG 23
-#define ECHO 22
+
 
 float read_distance_cm(int64_t pulse) {
     return ((pulse *  0.0343) / 2);
@@ -21,24 +16,24 @@ void print_distance(int64_t pulse) {
     
 }
 
-int64_t pulse_distance(void) {
+int64_t pulse_distance(gpio_num_t TRIG_PIN, gpio_num_t ECHO_PIN) {
 
-    gpio_set_level(TRIG, 1);
+    gpio_set_level(TRIG_PIN, 1);
     esp_rom_delay_us(10);
-    gpio_set_level(TRIG, 0);
+    gpio_set_level(TRIG_PIN, 0);
     esp_rom_delay_us(10);
 
     int64_t start_wait = esp_timer_get_time();
-    while(gpio_get_level(ECHO) == 0 && (esp_timer_get_time() - start_wait) < 30000) {}
-    if(gpio_get_level(ECHO) == 0) {
+    while(gpio_get_level(ECHO_PIN) == 0 && (esp_timer_get_time() - start_wait) < 30000) {}
+    if(gpio_get_level(ECHO_PIN) == 0) {
         return -1;
     }
     int64_t high = esp_timer_get_time();
 
     start_wait = esp_timer_get_time();
 
-    while(gpio_get_level(ECHO) == 1 && (esp_timer_get_time() - start_wait) < 30000) {}
-    if(gpio_get_level(ECHO) == 1) {
+    while(gpio_get_level(ECHO_PIN) == 1 && (esp_timer_get_time() - start_wait) < 30000) {}
+    if(gpio_get_level(ECHO_PIN) == 1) {
         return -1;
     }
     int64_t low = esp_timer_get_time();

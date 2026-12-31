@@ -38,7 +38,7 @@ void servo_set_angle(void) {
 
 }
 
-void servo_get_angle(void) {
+float servo_get_angle(void) {
 
 }
 
