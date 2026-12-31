@@ -8,6 +8,7 @@ ledc_timer_t my_timer = LEDC_TIMER_0;
 
 #define MAX_ANGLE 180
 #define MIN_ANGLE 0
+#define MAX_PULSE_US 20000
 
 
 void servo_init(void) {
@@ -44,8 +45,16 @@ float servo_get_angle(void) {
 
 void servo_set_pulse_us(uint32_t pulse_us) {
 
+
 }
 
-uint32_t angle_to_duty_cycle(uint8_t angle) {
-    
+uint32_t pulse_to_duty(uint32_t pulse_us) {
+    if(pulse_us > MAX_PULSE_US) {
+        pulse_us = MAX_PULSE_US;
+    }
+
+    // max duty ticks for 13 bit ledc value (2^13 - 1 = 8191)
+    uint64_t dutyResolution = (1U << 13) - 1;
+    uint32_t duty = (((uint64_t)pulse_us * dutyResolution) / 20000);
+    return duty; 
 }
