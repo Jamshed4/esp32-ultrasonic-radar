@@ -1,13 +1,19 @@
+// C Libraries
 #include <stdio.h>
 #include <stdint.h>
 
-#include "ultrasonic.h"
+//ESP-IDF Libraries
 #include "driver/gpio.h"
 #include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
 
-#define ECHO 23
-#define TRIG 22
+//Header Files
+#include "ultrasonic.h"
+#include "servo.h"
+
+// defines names for pins I am using so we dont have to manually type out numbers
+#define ECHO GPIO_NUM_22
+#define TRIG GPIO_NUM_23
 
 void app_main(void) {
     gpio_config_t i_conf = {
@@ -26,21 +32,19 @@ void app_main(void) {
         .intr_type = GPIO_INTR_DISABLE
     };
 
-    gpio_config(&i_conf);
-    gpio_config(&o_conf);
+    ESP_ERROR_CHECK(gpio_config(&i_conf));
+    ESP_ERROR_CHECK(gpio_config(&o_conf));
+
+    // initalises the servo timer and channel
+    servo_init();
 
     gpio_set_level(TRIG, 0);
     esp_rom_delay_us(10);
 
+    // where the radar will continously scan
     while(1) {
-
-        int64_t pulse = pulseDistance();
-        if (pulse == -1) {
-            printf("Distance is out of range\n");
-        } else {
-            float distance = read_distance_cm(pulse);
-            printf("The distance is: %.2fcm\n", distance);
-        }
+        int64_t pulse = pulse_distance(TRIG,ECHO);
+        print_distance(pulse);
         vTaskDelay(pdMS_TO_TICKS(60));
     }
 }
