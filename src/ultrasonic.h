@@ -1,8 +1,10 @@
 #ifndef ULTRASONIC_H
 #define ULTRASONIC_H
 
+// C library
 #include <stdint.h>
 
+// ESP-IDF library
 #include "driver/gpio.h"
 #include "esp_rom_sys.h"
 #include "esp_timer.h"

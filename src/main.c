@@ -35,11 +35,13 @@ void app_main(void) {
     ESP_ERROR_CHECK(gpio_config(&i_conf));
     ESP_ERROR_CHECK(gpio_config(&o_conf));
 
+    // initalises the servo timer and channel
     servo_init();
 
     gpio_set_level(TRIG, 0);
     esp_rom_delay_us(10);
 
+    // where the radar will continously scan
     while(1) {
         int64_t pulse = pulse_distance(TRIG,ECHO);
         print_distance(pulse);
